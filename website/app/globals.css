@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cbg: var(--p-bg);
+  --color-csurface: var(--p-surface);
+  --color-cink: var(--p-ink);
+  --color-cmuted: var(--p-muted);
+  --color-caccent: var(--p-accent);
+}
+
+:root {
+  --p-bg: #0b0b0d;
+  --p-surface: #141417;
+  --p-ink: #f4f4f5;
+  --p-muted: #a1a1aa;
+  --p-accent: #2f2fe4;
+  --p-accent-ink: #ffffff;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  background: var(--p-bg);
+  color: var(--p-ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus-visible {
+  position: absolute;
+  left: 1rem;
+  top: 0.5rem;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  background: var(--p-accent);
+  color: #fff;
+  clip-path: none;
+}
+
+.container-x {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.cut-btn {
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+
+.cut-slab {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+::selection {
+  background: #2f2fe4;
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+*{font-variant-numeric:tabular-nums}
+@keyframes caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.caret-blink{animation:caret-blink .9s step-end infinite}
+@media (prefers-reduced-motion:reduce){.caret-blink{animation:none}}
+@keyframes faq-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.faq-in{animation:faq-in .24s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){.faq-in{animation:none}}
+/* 100cqw (section content width) excludes scrollbar width; 100vw includes it, which skewed the wide-viewport branch by 7.5px */
+section:has(.hero-left){container-type:inline-size}
+.site-header{container-type:inline-size}
+.hero-left,.header-left{transform:translateX(min(calc(24px - clamp(1.25rem,4vw,2.5rem)), calc(24px - (100cqw - 76rem)/2 - clamp(1.25rem,4vw,2.5rem))))}
+@media (min-width:1280px){.hero-left,.header-left{transform:translateX(min(calc(124px - clamp(1.25rem,4vw,2.5rem)), calc(124px - (100cqw - 76rem)/2 - clamp(1.25rem,4vw,2.5rem))))}}
