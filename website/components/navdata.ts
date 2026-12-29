@@ -31,8 +31,8 @@ export const menus: NavMenu[] = [
   {
     id: "suite",
     label: "Suite",
-    heading: "The suite",
-    subheading: "Launch, manage and monitor",
+    heading: "The Suite",
+    subheading: "",
     groups: [
       {
         label: "Suite",
@@ -48,7 +48,7 @@ export const menus: NavMenu[] = [
     id: "resources",
     label: "Resources",
     heading: "Resources",
-    subheading: "Source, terminal and interface",
+    subheading: "",
     groups: [
       {
         label: "Resources",
