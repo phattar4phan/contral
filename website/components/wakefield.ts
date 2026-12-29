@@ -87,10 +87,13 @@ export function stamp(
   }
 }
 
-export function decay(field: Field, dt: number) {
+export function decay(field: Field, dt: number): boolean {
+  let any = false;
   for (let i = 0; i < field.heat.length; i++) {
     if (field.heat[i]! > 0) {
       field.heat[i] = Math.max(0, field.heat[i]! - field.rate[i]! * dt);
+      if (field.heat[i]! > 0) any = true;
     }
   }
+  return any;
 }
