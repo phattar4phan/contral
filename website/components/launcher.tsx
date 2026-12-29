@@ -34,10 +34,7 @@ export default function Launcher() {
       if (i <= WORD.length) {
         later(() => { setQ(WORD.slice(0, i)); type(i + 1); }, 170);
       } else {
-        later(() => {
-          setDone(true);
-          later(() => { setQ(""); setDone(false); type(1); }, 1900);
-        }, 170);
+        later(() => setDone(true), 170);
       }
     };
     type(1);
@@ -54,7 +51,7 @@ export default function Launcher() {
             <span aria-hidden="true" className="caret-blink ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-[#8b8bff]" />
           </span>
           <kbd className="ml-auto rounded border border-[#26262e] px-1.5 py-0.5 font-mono text-[10px] text-zinc-500">
-            Ctrl K
+            ^ k
           </kbd>
         </div>
         <div className="mt-2 space-y-1">
