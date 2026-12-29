@@ -15,8 +15,6 @@
   --p-muted: #a1a1aa;
   --p-accent: #2f2fe4;
   --p-accent-ink: #ffffff;
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 body {
