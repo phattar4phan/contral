@@ -31,7 +31,7 @@ export default function Wake() {
       ctx.font = `${CELL * 0.85}px ${mono}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; measureBox();
     };
     const draw = () => {
-      ctx.clearRect(0, 0, w, h); ctx.fillStyle = ink;
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = ink; let lastA = -1;
       for (let gy = 0; gy < field.rows; gy++) {
         for (let gx = 0; gx < field.cols; gx++) {
           const idx = gy * field.cols + gx;
@@ -50,7 +50,7 @@ export default function Wake() {
             }
           }
           if (alpha < 0.01) continue;
-          ctx.globalAlpha = alpha;
+          if (Math.abs(alpha - lastA) > 0.03) { ctx.globalAlpha = alpha; lastA = alpha; }
           ctx.fillText(ch, cx, cy);
         }
       }
@@ -64,12 +64,13 @@ export default function Wake() {
         stamp(field, pointer.x, pointer.y, x, y, CELL, speed);
       } else stamp(field, x, y, x, y, CELL, 0);
       pointer.x = x; pointer.y = y; pointer.t = now; pointer.has = true;
+      if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
     };
     const onPointerLeave = () => { pointer.has = false; };
     const loop = (now: number) => {
       const dt = last ? Math.min(64, now - last) / 1000 : 1 / 60;
-      last = now; decay(field, dt); if (++frames % 60 === 0) measureBox(); draw();
-      raf = requestAnimationFrame(loop);
+      last = now; const any = decay(field, dt); if (++frames % 60 === 0) measureBox(); draw();
+      if (!any) { raf = 0; return; } raf = requestAnimationFrame(loop);
     };
     const ro = new ResizeObserver(() => {
       if (timer) clearTimeout(timer);
@@ -84,7 +85,7 @@ export default function Wake() {
     else {
       section.addEventListener("pointermove", onPointerMove);
       section.addEventListener("pointerleave", onPointerLeave);
-      raf = requestAnimationFrame(loop);
+      draw();
     }
     ro.observe(section);
     return () => {
