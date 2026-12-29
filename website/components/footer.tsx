@@ -8,17 +8,20 @@ const cols = [
     ],
   },
   {
-    title: "Support",
+    title: "Resources",
     links: [
-      ["Questions", "#questions"],
-      ["Install", "#install"],
+      ["GitHub", "https://github.com/phattar4phan/contral"],
+      ["Releases", "https://github.com/phattar4phan/contral/releases"],
+      ["About", "#top"],
+      ["CLI/GUI", "#tools"],
     ],
   },
   {
-    title: "Start",
+    title: "Guide",
     links: [
-      ["Install Contral", "#install"],
-      ["Back to top", "#top"],
+      ["Installation", "#install"],
+      ["Troubleshoot", "#questions"],
+      ["Documentations", "https://github.com/phattar4phan/contral"],
     ],
   },
 ] as const;
@@ -39,11 +42,11 @@ export default function Footer() {
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
                 {title}
               </p>
-              <ul className="mt-4 space-y-1">
+              <ul className="mt-4 space-y-0.5">
                 {links.map(([label, href]) => (
                   <li key={`${label}-${href}`}>
                     <a
-                      className="inline-flex min-h-[44px] items-center text-sm text-zinc-400 transition hover:text-white"
+                      className="inline-flex items-center py-1 text-sm text-zinc-400 transition hover:text-white"
                       href={href}
                     >
                       {label}
