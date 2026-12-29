@@ -2,14 +2,14 @@ import Copybutton from "./copybutton";
 
 const steps = [
   { n: "01", t: "Run the command", d: "Run the command to install Contral." },
-  { n: "02", t: "Open the launcher", d: "Start typing to find any installed app." },
-  { n: "03", t: "Pick a tool", d: "Manage services or watch the machine, from the same suite." },
+  { n: "02", t: "Open Contral", d: "Start device setup with CLI." },
+  { n: "03", t: "Pick a tool", d: "Pick any tools you wished to use, 3 currently available." },
 ] as const;
 
 export default function Install() {
   return (
     <section id="install" className="relative overflow-hidden bg-[#2F2FE4] text-white">
-      <div className="container-x relative z-10 pb-[52vw] pt-16 md:pb-44 md:pt-24 xl:pb-60">
+      <div className="container-x relative z-10 pb-16 pt-16 md:pb-24 md:pt-24">
         <h2 className="max-w-[14ch] text-4xl font-black uppercase leading-[0.95] tracking-tight md:text-6xl">
           Put Contral on your Linux machine.
         </h2>
@@ -33,12 +33,6 @@ export default function Install() {
           ))}
         </div>
       </div>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[0.22em] right-0 select-none text-[19vw] font-black leading-none text-black/15 xl:text-[17rem]"
-      >
-        Contral
-      </span>
     </section>
   );
 }
