@@ -15,10 +15,10 @@ export default function Hero() {
       <div className="container-x relative z-10 grid items-center gap-10 pb-16 pt-10 lg:grid-cols-[1.02fr_1fr] lg:gap-14">
         <div className="hero-left min-w-0">
           <h1 className="font-black uppercase leading-[0.95] tracking-tight text-[clamp(2.9rem,7vw,6rem)]">
-            Launch.<br />Manage.<br /><span className="text-[#2F2FE4]">Monitor.</span>
+            Enhance<br />Your<br /><span className="text-[#2F2FE4]">Workflows.</span>
           </h1>
           <p className="mt-5 max-w-[46ch] text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
-            Contral discovers your apps, manages services on systemd, OpenRC, runit and dinit, and watches CPU, memory and service health — one suite for your whole Linux session.
+            Contral is a collection of utilities to accelerate your workflow on Linux, 10 distros supported and more in the near future.
           </p>
           <div className="cut-slab mt-8 flex h-[60px] max-w-xl items-stretch bg-[#121214] ring-1 ring-[#26262e]">
             <span className="grid w-12 place-items-center font-mono text-[#8b8bff]">$</span>
