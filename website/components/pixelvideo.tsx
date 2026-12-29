@@ -6,18 +6,15 @@ export default function PixelVideo() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [desktop, setDesktop] = useState(false), [mounted, setMounted] = useState(false), [aboutLeft, setAboutLeft] = useState<number | null>(null);
   useEffect(() => {
-    const mq = window.matchMedia("(min-width:1024px)");
-    setDesktop(mq.matches); setMounted(true);
-    const on = (e: MediaQueryListEvent) => setDesktop(e.matches);
-    mq.addEventListener("change", on);
+    const mq = window.matchMedia("(min-width:1024px)"), on = (e: MediaQueryListEvent) => setDesktop(e.matches);
+    setDesktop(mq.matches); setMounted(true); mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
   }, []);
   useEffect(() => {
     if (!desktop) return;
     let dead = false;
     const measure = () => {
-      const el = document.getElementById("nav-about");
-      const sec = wrapRef.current?.parentElement;
+      const el = document.getElementById("nav-about"), sec = wrapRef.current?.parentElement;
       const tn = el ? [...el.childNodes].find((n) => n.nodeType === 3) : undefined;
       if (sec && tn) {
         const range = document.createRange();
@@ -25,9 +22,7 @@ export default function PixelVideo() {
         setAboutLeft(Math.round(range.getBoundingClientRect().left - sec.getBoundingClientRect().left));
       } else setAboutLeft(555);
     };
-    measure();
-    document.fonts.ready.then(() => { if (!dead) measure(); });
-    window.addEventListener("resize", measure);
+    measure(); document.fonts.ready.then(() => { if (!dead) measure(); }); window.addEventListener("resize", measure);
     return () => { dead = true; window.removeEventListener("resize", measure); };
   }, [desktop]);
   useEffect(() => {
@@ -38,7 +33,7 @@ export default function PixelVideo() {
     const offCtx = off.getContext("2d");
     if (!ctx || !offCtx) return;
     const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)"), desktopMq = window.matchMedia("(min-width:1024px)");
-    let raf = 0, lastT = -1, dead = false, cols = 0, rows = 0, lastW = 0, lastH = 0, lastCell = 0;
+    let raf = 0, lastT = -1, dead = false, cols = 0, rows = 0, lastW = 0, lastH = 0, lastCell = 0, visible = true, timer: ReturnType<typeof setTimeout> | null = null;
     const draw = () => {
       const boxW = wrap.clientWidth, boxH = wrap.clientHeight;
       if (!boxW || !boxH || video.seeking || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
@@ -67,24 +62,28 @@ export default function PixelVideo() {
     };
     const tick = () => { if (!dead) { if (Math.abs(video.currentTime - lastT) >= 0.02 || Math.abs(wrap.clientWidth - lastW) > 2 || Math.abs(wrap.clientHeight - lastH) > 2) draw(); raf = requestAnimationFrame(tick); } };
     const start = () => { cancelAnimationFrame(raf); lastT = -1; raf = requestAnimationFrame(tick); };
-    const onLoaded = () => { if (reducedMq.matches) { video.pause(); draw(); } else video.play().catch(() => {}); };
+    const onLoaded = () => { if (reducedMq.matches) { video.pause(); draw(); } else if (visible) video.play().catch(() => {}); };
     const onMq = (e: MediaQueryListEvent) => {
-      if (e.matches) { cancelAnimationFrame(raf); video.pause(); draw(); }
-      else { video.play().catch(() => {}); start(); }
+      if (e.matches) { cancelAnimationFrame(raf); raf = 0; video.pause(); draw(); }
+      else if (visible) { video.play().catch(() => {}); start(); }
     };
-    const ro = new ResizeObserver(() => draw());
+    const ro = new ResizeObserver(() => { if (timer) clearTimeout(timer); timer = setTimeout(() => { timer = null; draw(); }, 150); });
     ro.observe(wrap);
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (reducedMq.matches) return;
+      if (!e.isIntersecting) { video.pause(); cancelAnimationFrame(raf); raf = 0; }
+      else { video.play().catch(() => {}); if (!raf) raf = requestAnimationFrame(tick); }
+    });
+    io.observe(wrap);
     reducedMq.addEventListener("change", onMq);
     video.addEventListener("loadeddata", onLoaded);
     if (video.readyState >= 2) onLoaded();
     else if (!reducedMq.matches) video.play().catch(() => {});
     if (!reducedMq.matches) start();
     return () => {
-      dead = true;
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      reducedMq.removeEventListener("change", onMq);
-      video.removeEventListener("loadeddata", onLoaded);
+      dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+      if (timer) clearTimeout(timer); reducedMq.removeEventListener("change", onMq); video.removeEventListener("loadeddata", onLoaded);
     };
   }, []);
   const vm = desktop ? "linear-gradient(to bottom, transparent 0, rgba(0,0,0,.4) 45px, black 110px, black calc(100% - 110px), rgba(0,0,0,.4) calc(100% - 45px), transparent 100%)" : "linear-gradient(to bottom, transparent 0, rgba(0,0,0,.45) 24px, black 56px, black calc(100% - 56px), rgba(0,0,0,.45) calc(100% - 24px), transparent 100%)";
