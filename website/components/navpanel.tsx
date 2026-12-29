@@ -33,7 +33,7 @@ export default function Navpanel({
             <p className="font-mono text-[11px] uppercase tracking-wider text-cmuted">
               {menu.heading}
             </p>
-            <p className="mt-0.5 text-xs text-cmuted">{menu.subheading}</p>
+            {menu.subheading && <p className="mt-0.5 text-xs text-cmuted">{menu.subheading}</p>}
           </div>
           <div className={menu.groups.length > 1 ? "grid grid-cols-1 gap-2 p-3 sm:grid-cols-2" : "grid grid-cols-1 gap-2 p-3"}>
             {menu.groups.map((g) => (
@@ -44,6 +44,7 @@ export default function Navpanel({
                 <ul className="flex flex-col gap-0.5">
                   {g.items.map((item) => {
                     const Icon = item.icon;
+                    const isSuiteTile = ["Launch", "Manager", "Monitor"].includes(item.title);
                     return (
                       <li key={item.title}>
                         <a
@@ -59,12 +60,12 @@ export default function Navpanel({
                               borderColor: `color-mix(in oklab, ${item.tint} 35%, transparent)`,
                             }}
                           >
-                            <Icon className="size-5" />
+                            {isSuiteTile ? <span aria-hidden="true" style={{ color: item.tint }} className="select-none text-xl leading-none">—</span> : <Icon className="size-5" />}
                           </span>
                           <span className="min-w-0">
                             <span className="flex items-center gap-1.5 text-sm font-medium text-cink">
                               {item.title}
-                              <IconArrowUpRight className="size-3.5 opacity-0 transition group-hover/tile:opacity-60" />
+                              {!isSuiteTile && <IconArrowUpRight className="size-3.5 opacity-0 transition group-hover/tile:opacity-60" />}
                             </span>
                             <span className="mt-0.5 block text-xs leading-4 text-cmuted">
                               {item.desc}
@@ -81,7 +82,7 @@ export default function Navpanel({
           <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.03] px-5 py-2.5 text-xs">
             <span className="flex items-center gap-1.5 text-cmuted">
               <IconTerminal className="size-3.5" />
-              Contral suite
+              Contral
             </span>
             <a
               href="#install"
