@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="container-x relative z-10 grid items-center gap-10 pb-16 pt-10 lg:grid-cols-[1.02fr_1fr] lg:gap-14">
         <div className="hero-left min-w-0">
           <h1 className="font-black uppercase leading-[0.95] tracking-tight text-[clamp(2.9rem,7vw,6rem)]">
-            Enhance<br />Your<br /><span className="text-[#2F2FE4]">Workflows.</span>
+            Make<br/>Things<br/><span className="text-[#2F2FE4]">Easier.</span>
           </h1>
           <p className="mt-5 max-w-[46ch] text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
             Contral is a collection of utilities to accelerate your workflow on Linux, 10 distros supported and more in the near future.
